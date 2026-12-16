@@ -263,177 +263,6 @@
       font-size: 16px; /* prevents iOS Safari from zooming the form */
     }
 
-    /* Contact / visiting-card identity */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: minmax(250px, .78fr) minmax(0, 1.45fr);
-      gap: clamp(1rem, 3vw, 2rem);
-      align-items: stretch;
-    }
-
-    .contact-brand {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(31,60,136,.13), rgba(10,35,66,.62));
-    }
-
-    .contact-brand-glow {
-      position: absolute;
-      width: 240px;
-      height: 240px;
-      right: -100px;
-      top: -90px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(196,154,44,.20), rgba(196,154,44,0) 70%);
-      pointer-events: none;
-    }
-
-    .contact-sphere-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 1rem;
-    }
-
-    .contact-sphere {
-      width: clamp(120px, 15vw, 190px);
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 0 24px rgba(196,154,44,.20));
-    }
-
-    .contact-brand-name {
-      color: var(--gold);
-      font-weight: 800;
-      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-      letter-spacing: .08em;
-      line-height: 1;
-    }
-
-    .contact-brand-subtitle {
-      color: var(--stone);
-      font-size: clamp(.75rem, 1.2vw, 1rem);
-      letter-spacing: .38em;
-      margin-top: .55rem;
-    }
-
-    .contact-details {
-      border-top: 1px solid rgba(255,255,255,.07);
-      padding-top: 1.25rem;
-    }
-
-    .contact-detail {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      color: rgba(236,231,223,.72);
-      transition: color .25s ease;
-    }
-
-    .contact-detail:hover {
-      color: var(--gold);
-    }
-
-    .contact-detail-icon {
-      width: 32px;
-      height: 32px;
-      flex: 0 0 32px;
-      border: 1px solid rgba(196,154,44,.35);
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: .75rem;
-    }
-
-    .form-input {
-      width: 100%;
-      background: rgba(5,19,41,.50);
-      border: 1px solid rgba(255,255,255,.10);
-      color: #fff;
-      padding: .8rem .9rem;
-      border-radius: .5rem;
-      outline: none;
-      transition: border-color .25s ease, box-shadow .25s ease;
-      font-size: 16px;
-    }
-
-    .form-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(196,154,44,.08);
-    }
-
-    .form-input::placeholder {
-      color: rgba(236,231,223,.35);
-    }
-
-    .form-input option {
-      background: var(--deep-navy);
-      color: var(--stone);
-    }
-
-    .footer-logo {
-      height: clamp(42px, 5vw, 60px);
-      width: auto;
-      max-width: min(250px, 65vw);
-    }
-
-    @media (max-width: 1023px) {
-      .contact-brand {
-        padding: 1.4rem;
-      }
-
-      .contact-sphere {
-        width: 145px;
-      }
-
-      .contact-brand-subtitle {
-        letter-spacing: .28em;
-      }
-
-      .earth-background {
-        width: 90vw;
-        opacity: .20;
-        background-size: auto 82%;
-        background-position: right bottom;
-        -webkit-mask-image: linear-gradient(to left, #000 15%, rgba(0,0,0,.5) 60%, transparent 100%);
-        mask-image: linear-gradient(to left, #000 15%, rgba(0,0,0,.5) 60%, transparent 100%);
-      }
-
-      .contact-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-brand {
-        text-align: center;
-      }
-
-      .contact-brand .contact-detail {
-        justify-content: center;
-      }
-
-      .earth-vignette {
-        background:
-          linear-gradient(90deg, rgba(5,19,41,.98) 0%, rgba(5,19,41,.92) 55%, rgba(5,19,41,.78) 100%);
-      }
-    }
-
-    @media (max-width: 639px) {
-      .earth-background {
-        width: 100vw;
-        height: 75vh;
-        opacity: .15;
-        background-size: auto 75%;
-        background-position: 115% 100%;
-      }
-
-      .earth-vignette {
-        background: linear-gradient(180deg, rgba(5,19,41,.97) 0%, rgba(5,19,41,.90) 65%, rgba(5,19,41,.96) 100%);
-      }
-
-      .glass-card:hover { transform: none; }
-    }
-
     /* Three-column hardware showcase */
     .hardware-gateway-card {
       overflow: hidden;
@@ -557,6 +386,52 @@
     }
 }
 
+
+    /* Refreshed motion, editorial spacing and social contact panel */
+    :root { color-scheme: dark; }
+    body { background-attachment: fixed; }
+    .hero-title { max-width: 12ch; text-wrap: balance; }
+    .hero-title span { background-size: 200% auto; animation: goldFlow 8s ease-in-out infinite alternate; }
+    @keyframes goldFlow { from { background-position: 0% center; } to { background-position: 100% center; } }
+    .page-section.active { animation: sectionReveal .65s cubic-bezier(.2,.75,.25,1) both; }
+    @keyframes sectionReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    .glass-card, .product-image-card, .hardware-gateway-card { will-change: transform; }
+    .social-contact-card {
+      position: relative; display: flex; min-height: 180px; flex-direction: column;
+      justify-content: space-between; overflow: hidden; padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,.10); border-radius: 1rem;
+      background: linear-gradient(145deg, rgba(31,60,136,.25), rgba(10,35,66,.58));
+      transition: transform .35s ease, border-color .35s ease, background .35s ease;
+    }
+    .social-contact-card::after {
+      content: ''; position: absolute; width: 160px; height: 160px; right: -65px; bottom: -95px;
+      border-radius: 50%; background: rgba(196,154,44,.12); filter: blur(28px);
+      transition: transform .4s ease;
+    }
+    .social-contact-card:hover { transform: translateY(-6px); border-color: rgba(196,154,44,.48); }
+    .social-contact-card:hover::after { transform: scale(1.4); }
+    .social-contact-card > * { position: relative; z-index: 1; }
+    .social-icon {
+      display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center;
+      border: 1px solid rgba(196,154,44,.35); border-radius: 14px;
+      background: rgba(196,154,44,.10); color: var(--gold); font-size: 1.25rem;
+    }
+    .social-contact-card.is-primary { border-color: rgba(196,154,44,.46); background: linear-gradient(145deg, rgba(196,154,44,.17), rgba(10,35,66,.75)); }
+    .social-contact-card.is-pending { opacity: .84; }
+    .social-contact-card.is-pending .pending-label { color: rgba(236,231,223,.48); }
+    .social-contact-card:focus-visible, .btn-premium-solid:focus-visible, .btn-premium-outline:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 4px;
+    }
+    .contact-cta {
+      border: 1px solid rgba(196,154,44,.30);
+      background: linear-gradient(115deg, rgba(10,35,66,.94), rgba(31,60,136,.72));
+      box-shadow: 0 24px 80px rgba(0,0,0,.22);
+    }
+    .eyebrow { letter-spacing: .22em; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
 </style>
 </head>
 
@@ -601,7 +476,7 @@
           </ul>
 
           <a href="#contact" class="btn-premium-solid h-10 xl:h-11 px-4 xl:px-6 text-[11px] xl:text-xs no-underline whitespace-nowrap">
-            Request a Quote <i class="fa-solid fa-arrow-right"></i>
+            Talk to Us <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
 
@@ -626,7 +501,7 @@
           <li><a class="text-stone hover:text-gold block py-3 no-underline nav-mobile-link" href="#about">About</a></li>
           <li><a class="text-stone hover:text-gold block py-3 no-underline nav-mobile-link" href="#contact">Contact</a></li>
           <li class="pt-2">
-            <a href="#contact" class="btn-premium-solid w-full text-center py-3 no-underline nav-mobile-link">Request a Quote</a>
+            <a href="#contact" class="btn-premium-solid w-full text-center py-3 no-underline nav-mobile-link">Talk to Us</a>
           </li>
         </ul>
       </div>
@@ -658,7 +533,7 @@
 
             <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <a href="#hardware" class="btn-premium-solid no-underline py-3 px-6 sm:px-8 text-sm">Explore Products</a>
-              <a href="#contact" class="btn-premium-outline no-underline py-3 px-6 sm:px-8 text-sm">Request a Quote</a>
+              <a href="#contact" class="btn-premium-outline no-underline py-3 px-6 sm:px-8 text-sm">Talk to Us</a>
             </div>
           </div>
 
@@ -772,9 +647,9 @@
         <div class="text-center">
           <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">Have a product or technology requirement?</h2>
           <p class="text-base sm:text-lg text-stone/70 mb-8 sm:mb-10 max-w-2xl mx-auto font-light">
-            Tell us what you are trying to build, connect, monitor, or improve. We can discuss the relevant product or technology category.
+            Connect with LaunchGrid to discuss a product, integration, or engineering requirement. Choose the channel that works best for you.
           </p>
-          <a href="#contact" class="btn-premium-solid py-3 px-6 sm:px-8 no-underline text-sm">Request a Quote</a>
+          <a href="#contact" class="btn-premium-solid py-3 px-6 sm:px-8 no-underline text-sm">Contact LaunchGrid</a>
         </div>
       </div>
     </section>
@@ -1049,125 +924,102 @@
       </div>
     </section>
 
-    <!-- CONTACT / REQUEST QUOTE (same-page section) -->
+    <!-- CONTACT / SOCIAL CONNECTIONS -->
     <section id="contact" class="page-section py-16 sm:py-20 lg:py-24">
-      <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-        <div class="font-mono text-gold text-xs sm:text-sm tracking-widest mb-3">REQUEST A QUOTE</div>
-        <h2 class="section-title font-extrabold text-white mb-5">Let's Build the Next Product.</h2>
-        <p class="section-copy text-stone/60 font-light">
-          Tell us what you are building, monitoring, connecting, or planning to bring to market.
-          We will review your requirement and identify the relevant LaunchGrid product or technology vertical.
+      <div class="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
+        <div class="font-mono text-gold text-xs sm:text-sm eyebrow mb-4">START A CONVERSATION</div>
+        <h2 class="section-title font-extrabold text-white mb-6">Let's Build Something <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold to-yellow-200">Meaningful.</span></h2>
+        <p class="section-copy text-stone/65 font-light leading-relaxed max-w-2xl mx-auto">
+          Have a product idea, an integration requirement, or a technology challenge?
+          Connect with LaunchGrid Technologies and let's explore what we can build together.
         </p>
       </div>
 
-      <div class="contact-layout max-w-6xl mx-auto">
-        <!-- Visiting-card identity / brand panel -->
-        <aside class="contact-brand glass-card rounded-2xl p-7 sm:p-9 lg:p-10">
-          <div class="contact-brand-glow"></div>
-          <div class="relative z-10">
-            <div class="contact-sphere-wrap">
-              <img src="./assets/images/LaunchGrid_Front_Card_Logo.png"
-                   alt="LaunchGrid Technologies geometric sphere logo"
-                   class="contact-sphere">
-            </div>
+      <div class="contact-cta rounded-2xl p-6 sm:p-9 lg:p-12 max-w-6xl mx-auto mb-10 sm:mb-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8">
+            <div class="font-mono text-gold text-[10px] sm:text-xs eyebrow mb-3">DIRECT BUSINESS ENQUIRIES</div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">Talk to our team on WhatsApp.</h3>
+            <p class="text-sm sm:text-base text-stone/65 font-light leading-relaxed max-w-2xl">
+              For product discussions, project enquiries, and collaboration opportunities, reach us directly.
+            </p>
+          </div>
+          <div class="lg:col-span-4 lg:text-right">
+            <a href="https://wa.me/918850269655"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-premium-solid inline-flex w-full sm:w-auto justify-center rounded-lg py-4 px-6 text-sm no-underline">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Message on WhatsApp
+            </a>
+            <p class="text-xs text-stone/45 mt-3 font-mono">+91 88502 69655</p>
+          </div>
+        </div>
+      </div>
 
-            <div class="text-center lg:text-left">
-              <div class="w-12 h-1 bg-gold my-5 mx-auto lg:mx-0"></div>
-              <p class="text-stone/70 text-sm sm:text-base leading-relaxed">
-                Product-led engineering across connected hardware, industrial connectivity, and IoT systems.
-              </p>
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-7 sm:mb-9">
+          <div class="font-mono text-stone/45 text-[10px] sm:text-xs eyebrow">FOLLOW AND CONNECT</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+          <a href="https://wa.me/918850269655" target="_blank" rel="noopener noreferrer"
+             class="social-contact-card is-primary no-underline" aria-label="Contact LaunchGrid on WhatsApp">
+            <div class="flex items-center justify-between">
+              <span class="social-icon"><i class="fa-brands fa-whatsapp"></i></span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-gold/75"></i>
             </div>
+            <div class="mt-8">
+              <h3 class="text-white font-bold text-lg mb-1">WhatsApp</h3>
+              <p class="text-stone/55 text-sm">Direct business communication</p>
+              <p class="text-gold text-xs mt-3 font-mono">+91 88502 69655</p>
+            </div>
+          </a>
 
-            <div class="contact-details mt-7 space-y-3 text-sm">
-              <a href="tel:+919820109697" class="contact-detail no-underline">
-                <span class="contact-detail-icon"><i class="fa-solid fa-phone"></i></span>
-                <span>+91 98201 09697</span>
-              </a>
-              <a href="mailto:sales@launchgridtechnologies.com" class="contact-detail no-underline">
-                <span class="contact-detail-icon"><i class="fa-solid fa-envelope"></i></span>
-                <span>sales@launchgridtechnologies.com</span>
-              </a>
-              <div class="contact-detail">
-                <span class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></span>
-                <span>Mumbai, India</span>
-              </div>
+          <div class="social-contact-card is-pending" aria-label="LinkedIn profile coming soon">
+            <div class="flex items-center justify-between">
+              <span class="social-icon"><i class="fa-brands fa-linkedin-in"></i></span>
+              <span class="pending-label text-[10px] font-mono uppercase tracking-widest">Coming soon</span>
+            </div>
+            <div class="mt-8">
+              <h3 class="text-white font-bold text-lg mb-1">LinkedIn</h3>
+              <p class="text-stone/55 text-sm">Company updates and professional connections</p>
             </div>
           </div>
-        </aside>
 
-        <!-- Request form -->
-        <div class="glass-card p-5 sm:p-8 md:p-10 lg:p-12 rounded-2xl">
-          <form id="contactForm"
-                action="https://api.web3forms.com/submit"
-                method="POST"
-                class="space-y-5 sm:space-y-6">
-
-            <input type="hidden" name="access_key" value="7c3d528d-a304-47bf-a8ce-eeff35098a3a">
-            <input type="hidden" name="subject" value="New LaunchGrid Technologies Website Enquiry">
-            <input type="hidden" name="from_name" value="LaunchGrid Technologies Website">
-            <input type="hidden" name="redirect" value="https://launchgridtechnologies.com/thankyou.html">
-
-            <!-- Honeypot spam protection -->
-            <input type="checkbox" name="botcheck" class="hidden" style="display:none">
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-              <div>
-                <label for="name" class="block text-stone/80 text-xs font-bold uppercase tracking-wider mb-2">Full Name</label>
-                <input id="name" type="text" name="name" required autocomplete="name"
-                       class="form-input"
-                       placeholder="Your name">
-              </div>
-
-              <div>
-                <label for="company" class="block text-stone/80 text-xs font-bold uppercase tracking-wider mb-2">Company</label>
-                <input id="company" type="text" name="company" autocomplete="organization"
-                       class="form-input"
-                       placeholder="Company / organisation">
-              </div>
+          <div class="social-contact-card is-pending" aria-label="Instagram profile coming soon">
+            <div class="flex items-center justify-between">
+              <span class="social-icon"><i class="fa-brands fa-instagram"></i></span>
+              <span class="pending-label text-[10px] font-mono uppercase tracking-widest">Coming soon</span>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-              <div>
-                <label for="email" class="block text-stone/80 text-xs font-bold uppercase tracking-wider mb-2">Email Address</label>
-                <input id="email" type="email" name="email" required autocomplete="email"
-                       class="form-input"
-                       placeholder="you@company.com">
-              </div>
-
-              <div>
-                <label for="phone" class="block text-stone/80 text-xs font-bold uppercase tracking-wider mb-2">Phone</label>
-                <input id="phone" type="tel" name="phone" autocomplete="tel"
-                       class="form-input"
-                       placeholder="+91">
-              </div>
+            <div class="mt-8">
+              <h3 class="text-white font-bold text-lg mb-1">Instagram</h3>
+              <p class="text-stone/55 text-sm">Product highlights and behind-the-scenes updates</p>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div>
-              <label for="service" class="block text-stone/80 text-xs font-bold uppercase tracking-wider mb-2">Requirement</label>
-              <select id="service" name="service" required class="form-input appearance-none">
-                <option value="" selected disabled>Select a vertical</option>
-                <option>Hardware &amp; Edge</option>
-                <option>Industrial Protocol Gateways</option>
-                <option>IoT and Business Solutions</option>
-                <option>Product / Technology Enquiry</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="message" class="block text-stone/80 text-xs font-bold uppercase tracking-wider mb-2">Requirement Details</label>
-              <textarea id="message" name="message" required
-                        class="form-input min-h-40 resize-y"
-                        placeholder="Briefly describe what you are looking for..."></textarea>
-            </div>
-
-            <button type="submit" class="btn-premium-solid w-full rounded-lg justify-center py-3.5 sm:py-4 text-base sm:text-lg">
-              Send Enquiry <i class="fa-solid fa-paper-plane ml-2"></i>
-            </button>
-
-            <p class="text-center text-xs text-stone/40">
-              Your enquiry is submitted securely through Web3Forms.
+      <div class="max-w-6xl mx-auto mt-10 sm:mt-14 glass-card rounded-2xl p-6 sm:p-9">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="font-mono text-gold text-[10px] eyebrow mb-3">LAUNCHGRID TECHNOLOGIES</div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Engineering for connected environments.</h3>
+            <p class="text-stone/60 text-sm leading-relaxed">
+              Product-led engineering across connected hardware, industrial connectivity, and IoT systems.
             </p>
-          </form>
+          </div>
+          <div class="flex flex-col gap-3 text-sm">
+            <a href="tel:+919820109697" class="contact-detail no-underline">
+              <span class="contact-detail-icon"><i class="fa-solid fa-phone"></i></span>
+              <span>+91 98201 09697</span>
+            </a>
+            <a href="mailto:sales@launchgridtechnologies.com" class="contact-detail no-underline">
+              <span class="contact-detail-icon"><i class="fa-solid fa-envelope"></i></span>
+              <span>sales@launchgridtechnologies.com</span>
+            </a>
+            <div class="contact-detail">
+              <span class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></span>
+              <span>Mumbai, India</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1199,12 +1051,13 @@
         <div class="col-span-12 md:col-span-4 md:text-right">
           <h3 class="text-white text-sm font-bold tracking-widest uppercase mb-4">Connect</h3>
           <div class="flex gap-3 sm:gap-4 md:justify-end">
-            <a href="mailto:sales@launchgridtechnologies.com" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-stone hover:bg-gold hover:text-[#051329] transition-all no-underline" aria-label="Email LaunchGrid">
-              <i class="fa-solid fa-envelope"></i>
-            </a>
-            <a href="#contact" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-stone hover:bg-gold hover:text-[#051329] transition-all no-underline" aria-label="Request a quote">
-              <i class="fa-solid fa-paper-plane"></i>
-            </a>
+            <a href="https://wa.me/918850269655" target="_blank" rel="noopener noreferrer"
+               class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-stone hover:bg-gold hover:text-[#051329] transition-all no-underline"
+               aria-label="WhatsApp LaunchGrid"><i class="fa-brands fa-whatsapp"></i></a>
+            <span class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-stone/45"
+                  aria-label="LinkedIn coming soon" title="LinkedIn coming soon"><i class="fa-brands fa-linkedin-in"></i></span>
+            <span class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-stone/45"
+                  aria-label="Instagram coming soon" title="Instagram coming soon"><i class="fa-brands fa-instagram"></i></span>
           </div>
           <p class="text-sm text-stone/50 mt-4 md:text-right">Mumbai, India</p>
         </div>
