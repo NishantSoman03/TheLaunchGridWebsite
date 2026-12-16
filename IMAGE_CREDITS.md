@@ -4,7 +4,7 @@ The following photographs are used as illustrative editorial imagery on the Laun
 
 | Used on | Image | Creator | License | Source |
 |---|---|---|---|---|
-| About | Printed circuit boards 20240831 083726.jpg | IMG 4512 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Printed_circuit_boards_20240831_083726.jpg) |
+| About | Electronics PCB circuit board 010 (51131208352).jpg | Jan Helebrant | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Electronics_PCB_circuit_board_010_(51131208352).jpg) |
 | Industrial Gateways | Control Room - Control Pulpit for Steel Manufacturing.png | CopyRyteDan | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Control_Room_-_Control_Pulpit_for_Steel_Manufacturing.png) |
 | IoT Solutions | Custom-Control-Rooms.jpg | CopyRyteDan | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Custom-Control-Rooms.jpg) |
 
