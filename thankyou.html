@@ -1,35 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thank You | LaunchGrid Technologies</title>
-  <meta name="description" content="Thank you for contacting LaunchGrid Technologies.">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      colors: { navy:'#0A2342', indigo:'#1F3C88', gold:'#C49A2C', stone:'#ECE7DF', green:'#1E6F5C' }
-    }}};
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07182e">
+  <meta name="description" content="Contact LaunchGrid Technologies for connected hardware, industrial connectivity and IoT enquiries.">
+  <title>Contact LaunchGrid Technologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body{background:#051329;color:#ECE7DF;font-family:Inter,system-ui,sans-serif}
-    .earth{position:fixed;inset:auto 0 0 auto;width:min(55vw,760px);height:100vh;background:url('launchgrid-earth-bg.png') right center/auto 100% no-repeat;opacity:.28;z-index:-2;mask-image:linear-gradient(to right,transparent,#000 60%)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 85% 10%,rgba(49,88,165,.24),transparent 35%),#07182e;color:#ece7df;font-family:Manrope,system-ui,sans-serif}
+    main{width:min(620px,100%);padding:clamp(28px,6vw,58px);border:1px solid rgba(196,154,44,.32);border-radius:12px;background:linear-gradient(145deg,rgba(18,47,82,.92),rgba(8,26,48,.96));box-shadow:0 30px 80px rgba(0,0,0,.3);text-align:center}
+    img{width:190px;height:58px;object-fit:contain;margin:0 auto 30px}small{color:#e2c16c;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;letter-spacing:-.06em;margin:18px 0}
+    p{font-size:14px;line-height:1.8;color:#a9b4c4;margin:0 auto 26px;max-width:460px}
+    a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:5px;background:#c49a2c;color:#101d2c;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    a:hover{background:#e2c16c} .secondary{display:block;margin-top:20px;color:#a9b4c4;font-size:12px;text-decoration:underline;text-transform:none;letter-spacing:0;background:none;min-height:0;padding:0}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center px-5">
-  <div class="earth"></div>
-  <main class="w-full max-w-2xl text-center border border-white/10 rounded-2xl p-8 sm:p-12 bg-[#0A2342]/60 backdrop-blur-xl">
-    <img src="HEADER_LOGO_WITH_TEXT.png" alt="LaunchGrid Technologies" class="h-12 sm:h-16 w-auto max-w-[280px] object-contain mx-auto mb-8">
-    <div class="w-14 h-14 rounded-full bg-[#C49A2C]/10 border border-[#C49A2C]/50 flex items-center justify-center mx-auto mb-6">
-      <span class="text-[#C49A2C] text-2xl">✓</span>
-    </div>
-    <h1 class="text-3xl sm:text-4xl font-bold text-white mb-4">Enquiry Received</h1>
-    <p class="text-[#ECE7DF]/70 text-base sm:text-lg leading-relaxed mb-8">
-      Thank you for contacting LaunchGrid Technologies. Your requirement has been submitted successfully.
-    </p>
-    <a href="index.html#home" class="inline-flex items-center justify-center gap-2 bg-[#C49A2C] text-[#051329] font-bold uppercase tracking-wider px-6 py-3 rounded-lg no-underline">
-      Return to Website
-    </a>
+<body>
+  <main>
+    <img src="./assets/images/LaunchGrid_Navbar_Logo.png" alt="LaunchGrid Technologies">
+    <small>Contact pathway updated</small>
+    <h1>Let's continue the conversation.</h1>
+    <p>Our previous website enquiry form has been retired. For product discussions, industrial connectivity requirements and collaboration enquiries, contact LaunchGrid Technologies directly on WhatsApp.</p>
+    <a href="https://wa.me/918850269655" target="_blank" rel="noopener noreferrer">Message us on WhatsApp ↗</a>
+    <a class="secondary" href="./index.html#contact">Visit the LaunchGrid website</a>
   </main>
 </body>
 </html>
