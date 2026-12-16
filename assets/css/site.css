@@ -118,3 +118,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .section .eyebrow,.feature-band .eyebrow{color:#8D6815}
 .cta-band .eyebrow,.page-hero .eyebrow{color:var(--gold-soft)}
 .card-index{color:#8A6416}
+
+
+/* Third-party imagery is clearly identified and kept visually consistent. */
+.licensed-figure{margin:0;min-width:0}
+.licensed-figure img{display:block;width:100%;height:clamp(210px,27vw,320px);max-height:none;object-fit:cover;border-radius:5px}
+.image-credit{margin:8px 0 0;color:#66768A;font-size:10px;line-height:1.55}
+.image-credit a{color:#314D75;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){.licensed-figure img{height:240px}}
