@@ -387,6 +387,28 @@
 }
 
 
+    /* Contact details, footer identity and responsive atmospheric background */
+    .footer-logo { height: clamp(42px, 5vw, 60px); width: auto; max-width: min(250px, 65vw); object-fit: contain; }
+    .contact-detail { display: flex; align-items: center; gap: .75rem; color: rgba(236,231,223,.72); transition: color .25s ease; }
+    .contact-detail:hover { color: var(--gold); }
+    .contact-detail-icon {
+      width: 32px; height: 32px; flex: 0 0 32px; border: 1px solid rgba(196,154,44,.35);
+      border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: .75rem;
+    }
+    @media (max-width: 1023px) {
+      .earth-background {
+        width: 90vw; opacity: .20; background-size: auto 82%; background-position: right bottom;
+        -webkit-mask-image: linear-gradient(to left, #000 15%, rgba(0,0,0,.5) 60%, transparent 100%);
+        mask-image: linear-gradient(to left, #000 15%, rgba(0,0,0,.5) 60%, transparent 100%);
+      }
+      .earth-vignette { background: linear-gradient(90deg, rgba(5,19,41,.98) 0%, rgba(5,19,41,.92) 55%, rgba(5,19,41,.78) 100%); }
+    }
+    @media (max-width: 639px) {
+      .earth-background { width: 100vw; height: 75vh; opacity: .15; background-size: auto 75%; background-position: 115% 100%; }
+      .earth-vignette { background: linear-gradient(180deg, rgba(5,19,41,.97) 0%, rgba(5,19,41,.90) 65%, rgba(5,19,41,.96) 100%); }
+      .glass-card:hover, .social-contact-card:hover { transform: none; }
+    }
     /* Refreshed motion, editorial spacing and social contact panel */
     :root { color-scheme: dark; }
     body { background-attachment: fixed; }
