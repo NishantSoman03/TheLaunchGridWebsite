@@ -141,3 +141,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .hero-panel-grid span{font:500 11px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
 .footer-col h3{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:var(--gold-soft)}
 .footer-bottom{font:500 10px Inter,system-ui,sans-serif;letter-spacing:.01em}
+
+
+/* The homepage hero uses the LaunchGrid golden sphere mark as its focal visual. */
+.hero-art img.hero-logo{width:min(100%,390px);max-height:390px;object-fit:contain;filter:drop-shadow(0 18px 38px rgba(196,154,44,.28))}
+@media(max-width:760px){.hero-art img.hero-logo{width:min(82vw,320px);max-height:320px}}
