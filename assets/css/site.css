@@ -126,3 +126,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .image-credit{margin:8px 0 0;color:#66768A;font-size:10px;line-height:1.55}
 .image-credit a{color:#314D75;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px){.licensed-figure img{height:240px}}
+
+
+/* Editorial copy treatment: sentence case, restrained labels and less mechanical tracking. */
+.eyebrow{font:600 12px/1.5 Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:#8D6815}
+.eyebrow:before{display:none}
+.page-hero .eyebrow,.cta-band .eyebrow{color:var(--gold-soft)}
+.card-index{font:600 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:#8A6416}
+.product-status{font:500 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#64748B}
+.numbered-item b{font:600 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:#8A6416}
+.btn{font-size:11px;letter-spacing:.015em;text-transform:none;font-weight:700}
+.nav-links a{font-size:11px;letter-spacing:.015em;text-transform:none;font-weight:600}
+.hero-panel .panel-label{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--gold-soft)}
+.hero-panel-grid span{font:500 11px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.footer-col h3{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:var(--gold-soft)}
+.footer-bottom{font:500 10px Inter,system-ui,sans-serif;letter-spacing:.01em}
