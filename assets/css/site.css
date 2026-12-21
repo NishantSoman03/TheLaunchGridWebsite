@@ -2,7 +2,7 @@
 :root{color-scheme:light;--navy:#0A2342;--deep:#06172B;--indigo:#1F3C88;--blue:#3158A5;--gold:#C49A2C;--gold-soft:#E4C36F;--stone:#ECE7DF;--ink:#14283F;--body:#48586C;--muted:#718096;--paper:#FFFFFF;--mist:#F4F6F9;--line:#E3E8EF;--max:1180px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:94px}
-body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:Inter,Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit}button{font:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .skip-link{position:absolute;left:-9999px;top:10px;z-index:1000;background:var(--gold);color:var(--deep);padding:12px 16px;font-weight:800}.skip-link:focus{left:12px}
@@ -128,21 +128,27 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 @media(max-width:760px){.licensed-figure img{height:240px}}
 
 
-/* Editorial copy treatment: sentence case, restrained labels and less mechanical tracking. */
-.eyebrow{font:600 12px/1.5 Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:#8D6815}
+
+
+/* LaunchGrid typography system */
+body{font-family:Inter,system-ui,-apple-system,sans-serif}
+input,textarea,select,button,.btn,.nav-links a,.card a.inline-link{font-family:Inter,system-ui,-apple-system,sans-serif}
+h1,.hero-copy h1{font-weight:700;letter-spacing:-.03em;line-height:1.1}
+h2,.section-head h2,.hero-panel h2,.feature-band h2,.split h2,.cta-band h2,.contact-main h2{font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.eyebrow{display:inline-block;font:500 12px/1.6 "DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;max-width:100%;white-space:normal;color:#8D6815}
 .eyebrow:before{display:none}
 .page-hero .eyebrow,.cta-band .eyebrow{color:var(--gold-soft)}
-.card-index{font:600 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:#8A6416}
-.product-status{font:500 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#64748B}
-.numbered-item b{font:600 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:#8A6416}
-.btn{font-size:11px;letter-spacing:.015em;text-transform:none;font-weight:700}
-.nav-links a{font-size:11px;letter-spacing:.015em;text-transform:none;font-weight:600}
-.hero-panel .panel-label{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--gold-soft)}
-.hero-panel-grid span{font:500 11px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
-.footer-col h3{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:var(--gold-soft)}
-.footer-bottom{font:500 10px Inter,system-ui,sans-serif;letter-spacing:.01em}
-
-
-/* The homepage hero uses the LaunchGrid golden sphere mark as its focal visual. */
+.card-index{font:500 12px/1.5 "DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8A6416}
+.product-status{display:inline-block;max-width:100%;white-space:normal;font:500 12px/1.5 "DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#64748B;margin-top:8px}
+.product-status:before{display:inline-block;vertical-align:middle;margin-right:7px}
+.numbered-item b{font:600 12px/1.5 Inter,system-ui,-apple-system,sans-serif;letter-spacing:normal;text-transform:none;color:#8A6416}
+.step-number{font:500 12px/1.5 "DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8A6416}
+.hero-panel .panel-label{font:500 12px/1.5 "DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft)}
+.footer-col h3{font:500 12px/1.5 "DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);margin:5px 0 16px}
+.btn{font-size:11px;font-weight:700;line-height:1.4;letter-spacing:normal;text-transform:none}
+.nav-links a{font-size:11px;font-weight:600;line-height:1.5;letter-spacing:normal;text-transform:none}
+.card a.inline-link{font-size:11px;font-weight:600;line-height:1.5;letter-spacing:normal;text-transform:none}
+@media(max-width:960px){.nav-links a{font-size:9px}}
+@media(max-width:760px){.nav-links a,.site-header .nav-links a{font-size:11px}}
 .hero-art img.hero-logo{width:min(100%,390px);max-height:390px;object-fit:contain;filter:drop-shadow(0 18px 38px rgba(196,154,44,.28))}
 @media(max-width:760px){.hero-art img.hero-logo{width:min(82vw,320px);max-height:320px}}
