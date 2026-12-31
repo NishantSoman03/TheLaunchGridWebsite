@@ -186,25 +186,35 @@ h2,.section-head h2,.hero-panel h2,.feature-band h2,.split h2,.cta-band h2,.cont
 .card:hover{transform:translateY(-6px)}
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:1001;pointer-events:none;background:rgba(196,154,44,.13)}
 .scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transform:scaleX(0);transform-origin:left center;will-change:transform}
-.page-transition{position:fixed;inset:0;z-index:2000;pointer-events:none;background:linear-gradient(135deg,#06172B,#0A2342 70%,#1F3C88);transform:scaleY(0);transform-origin:top}
-.page-transition:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--gold-soft);box-shadow:0 0 20px rgba(228,195,111,.55)}
-html.page-entering .page-transition{animation:page-curtain-open .78s cubic-bezier(.76,0,.18,1) both}
-html.page-leaving .page-transition{transform:scaleY(1);transform-origin:bottom;transition:transform .43s cubic-bezier(.76,0,.18,1)}
+
+
+
+
 @keyframes hero-copy-arrive{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes hero-visual-arrive{from{opacity:0;transform:translate3d(0,18px,0) scale(.965)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @keyframes hero-atmosphere{from{transform:translate3d(-1.5%,0,0) scale(1)}to{transform:translate3d(1.5%,1%,0) scale(1.04)}}
 @keyframes orbit-turn{from{rotate:0deg}to{rotate:360deg}}
-@keyframes page-curtain-open{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+to{transform:scaleY(0)}}
 @media(max-width:760px){
   .hero-art:before{width:min(78%,300px);opacity:.72}
   .hero-art:after{width:min(62%,240px);opacity:.6}
   .motion-ready .hero-art{animation-delay:.12s}
-  .page-transition{background:linear-gradient(155deg,#06172B,#0A2342 78%,#1F3C88)}
+  
 }
 @media(prefers-reduced-motion:reduce){
   .page-hero:before,.hero-art:before,.hero-art:after{animation:none!important}
   .motion-ready .hero-copy>.breadcrumb,.motion-ready .hero-copy>.eyebrow,.motion-ready .hero-copy>h1,.motion-ready .hero-copy>p,.motion-ready .hero-copy>.hero-actions,.motion-ready .hero-art{opacity:1!important;animation:none!important;transform:none!important}
   .js-motion .reveal,.js-motion .reveal.is-visible{opacity:1!important;transform:none!important;transition:none!important;clip-path:none!important}
   .js-motion .card .card-media{clip-path:none!important}
-  .scroll-progress,.page-transition{display:none!important}
+  .scroll-progress,
+}
+
+/* Native cross-page transition: a quick dissolve, never a full-screen wipe. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:launchgrid-page-out .16s ease both}
+::view-transition-new(root){animation:launchgrid-page-in .24s cubic-bezier(.2,.7,.2,1) both}
+@keyframes launchgrid-page-out{to{opacity:0}}
+@keyframes launchgrid-page-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
