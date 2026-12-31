@@ -58,16 +58,6 @@
   // The first screen arrives in a short sequence; the headline is never held back by a loader.
   root.classList.add("motion-ready");
 
-  // Branded curtain for a clean hand-off between the site's static HTML pages.
-  var curtain = document.createElement("div");
-  curtain.className = "page-transition";
-  curtain.setAttribute("aria-hidden", "true");
-  body.appendChild(curtain);
-  root.classList.add("page-entering");
-  window.setTimeout(function () {
-    root.classList.remove("page-entering");
-  }, 820);
-
   // A thin progress line gives a quiet indication of the page's scroll position.
   var progress = document.createElement("div");
   progress.className = "scroll-progress";
@@ -110,39 +100,6 @@
     });
   }
 
-  function normalisePath(path) {
-    return path.replace(/\/index\.html$/i, "/");
-  }
+  // Internal navigation stays native; CSS View Transitions add a soft dissolve where supported.
 
-  // Keep ordinary links, downloads, hash jumps, modifier-clicks and external links native.
-  document.addEventListener("click", function (event) {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    var link = event.target.closest("a[href]");
-    if (!link || link.hasAttribute("download")) return;
-    if (link.target && link.target.toLowerCase() !== "_self") return;
-
-    var destination;
-    try {
-      destination = new URL(link.href, window.location.href);
-    } catch (error) {
-      return;
-    }
-
-    if (destination.origin !== window.location.origin) return;
-    if (!/\.html$/i.test(destination.pathname) && destination.pathname !== "/") return;
-    if (normalisePath(destination.pathname) === normalisePath(window.location.pathname)) {
-      if (destination.hash) return;
-      return;
-    }
-
-    event.preventDefault();
-    root.classList.add("page-leaving");
-    window.setTimeout(function () {
-      window.location.assign(destination.href);
-    }, 430);
-  });
-
-  window.addEventListener("pageshow", function () {
-    root.classList.remove("page-leaving");
-  });
 })();
