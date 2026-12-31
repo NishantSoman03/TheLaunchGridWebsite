@@ -194,7 +194,6 @@ h2,.section-head h2,.hero-panel h2,.feature-band h2,.split h2,.cta-band h2,.cont
 @keyframes hero-visual-arrive{from{opacity:0;transform:translate3d(0,18px,0) scale(.965)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @keyframes hero-atmosphere{from{transform:translate3d(-1.5%,0,0) scale(1)}to{transform:translate3d(1.5%,1%,0) scale(1.04)}}
 @keyframes orbit-turn{from{rotate:0deg}to{rotate:360deg}}
-to{transform:scaleY(0)}}
 @media(max-width:760px){
   .hero-art:before{width:min(78%,300px);opacity:.72}
   .hero-art:after{width:min(62%,240px);opacity:.6}
@@ -206,7 +205,7 @@ to{transform:scaleY(0)}}
   .motion-ready .hero-copy>.breadcrumb,.motion-ready .hero-copy>.eyebrow,.motion-ready .hero-copy>h1,.motion-ready .hero-copy>p,.motion-ready .hero-copy>.hero-actions,.motion-ready .hero-art{opacity:1!important;animation:none!important;transform:none!important}
   .js-motion .reveal,.js-motion .reveal.is-visible{opacity:1!important;transform:none!important;transition:none!important;clip-path:none!important}
   .js-motion .card .card-media{clip-path:none!important}
-  .scroll-progress,
+  .scroll-progress{display:none!important}
 }
 
 /* Native cross-page transition: a quick dissolve, never a full-screen wipe. */
