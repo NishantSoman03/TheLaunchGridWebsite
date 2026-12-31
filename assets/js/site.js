@@ -91,6 +91,7 @@
   });
 
   if ("IntersectionObserver" in window) {
+    root.classList.add("js-motion");
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
